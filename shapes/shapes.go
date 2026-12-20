@@ -4,7 +4,10 @@
 
 package shapes
 
-import "math"
+import (
+    "fmt"
+    "math"
+)
 
 type Shape interface {
     Area() float64
@@ -66,4 +69,49 @@ func (t Triangle) Area() float64 {
 
 func (t Triangle) Perimeter() float64 {
     return t.SideA + t.SideB + t.SideC
+}
+
+func ShapesMenu() {
+    var rectangle Rectangle
+    var circle Circle
+    var square Square
+    var triangle Triangle
+
+    fmt.Println("======= SHAPES MENU =======")
+
+    fmt.Println("Rectangle:")
+    fmt.Print("Enter width: ")
+    fmt.Scan(&rectangle.Width)
+    fmt.Print("Enter height: ")
+    fmt.Scan(&rectangle.Height)
+
+    fmt.Println("Circle:")
+    fmt.Print("Enter radius: ")
+    fmt.Scan(&circle.Radius)
+
+    fmt.Println("Square:")
+    fmt.Print("Enter side: ")
+    fmt.Scan(&square.Side)
+
+    fmt.Println("Triangle:")
+    fmt.Print("Enter side A: ")
+    fmt.Scan(&triangle.SideA)
+    fmt.Print("Enter side B: ")
+    fmt.Scan(&triangle.SideB)
+    fmt.Print("Enter side C: ")
+    fmt.Scan(&triangle.SideC)
+
+    shapes := []Shape{
+        rectangle,
+        circle,
+        square,
+        triangle,
+    }
+
+    fmt.Println("======= RESULTS =======")
+
+    for _, shape := range shapes {
+        fmt.Printf("%T Area: %.2f Perimeter: %.2f\n",
+            shape, shape.Area(), shape.Perimeter())
+    }
 }
