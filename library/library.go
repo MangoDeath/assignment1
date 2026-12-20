@@ -3,7 +3,7 @@ package library
 import "fmt"
 
 type Book struct {
-	ID         string	
+	ID         string
 	Title      string
 	Author     string
 	IsBorrowed bool
@@ -74,8 +74,6 @@ func (l *Library) ListAvailableBooks() []Book {
 
 func LibraryMenu(lib *Library) {
 
-	lib := NewLibrary()
-
 	for {
 		fmt.Println("===========LIBRARY MENU===========")
 		fmt.Println("1. Add Book   2. Borrow   3. Return    4. List Available   0. Back")
@@ -98,15 +96,15 @@ func LibraryMenu(lib *Library) {
 			fmt.Scan(&author)
 
 			book := Book{ID: id, Title: title, Author: author, IsBorrowed: false}
-			lib.AddBook(book)
-			
+
 			err := lib.AddBook(book)
 
 			if err != nil {
-				fmt.Println("Error", err)
+				fmt.Println("Error:", err)
 			} else {
-				fmt.Println("Book addes succesfully!")
+				fmt.Println("Book added successfully!")
 			}
+
 		case 2:
 			var id string
 			fmt.Println("Enter book id")
@@ -131,33 +129,28 @@ func LibraryMenu(lib *Library) {
 			} else {
 				fmt.Println("Book was returned  succesfully")
 			}
-		
+
 		case 4:
 			books := lib.ListAvailableBooks()
-			if len(books) == 0{
+			if len(books) == 0 {
 				fmt.Println("No available books")
 
-			}else{
-				for _, book := range books{
-					var available string 
+			} else {
+				for _, book := range books {
 
-					if book.IsBorrowed {
-						available = "YES"
-					}else{
-						available = "NO"
-					}
 					fmt.Println("====================")
 					fmt.Println("ID:", book.ID)
 					fmt.Println("Title: ", book.Title)
 					fmt.Println("Author: ", book.Author)
-					fmt.Println("Is available: ",available)
+					fmt.Println("Is available: YES")
 				}
 			}
 		case 0:
 			fmt.Println("Returning to the main menu...")
 			return
 
-		default: fmt.Println("Invalid choice !")
+		default:
+			fmt.Println("Invalid choice !")
 
 		}
 
